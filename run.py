@@ -47,6 +47,8 @@ subprocess.Popen(['headlessmc', 'launch', loader, mc, '-res', '1600x900', '-j', 
 step(wait(lambda r: r['screen'] == 'title'))
 shot('title')
 rpc('ui.click', {'widget': 'Singleplayer'}); time.sleep(3)
+# widget names are for 1.21.1; other versions may differ. 'Create New World' may report False
+# because the call blocks while the world loads, so success is judged by inWorld below (timeout = screenshot).
 for w in ['Game Mode: Survival', 'Game Mode: Hardcore', 'Create New World']:
     step(f"{w}: {rpc('ui.click', {'widget': w}).get('ok')}"); time.sleep(1)
 step(wait(lambda r: r['inWorld'], 60))
