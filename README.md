@@ -1,6 +1,6 @@
 # mc-docker-test-env
 
-Run a real Minecraft client in Docker (Xvfb + [HeadlessMC](https://github.com/headlesshq/headlessmc)), drive it over mcpfabric, run commands, and grab a screenshot. Opens no window on Windows. GPU through WSL (`/dev/dxg`, D3D12). Works with any loader and version HeadlessMC supports (fabric, neoforge, forge, ...).
+Run a real Minecraft client in Docker (Xvfb + [HeadlessMC](https://github.com/headlesshq/headlessmc)), drive it over [mcpfabric](https://github.com/denfry/mcpfabric), run commands, and grab a screenshot. Opens no window on Windows. GPU through WSL (`/dev/dxg`, D3D12). Works with any loader and version HeadlessMC supports (fabric, neoforge, forge, ...).
 
 ## Requirements
 Windows + Docker Desktop (WSL2, NVIDIA GPU), Git Bash. Run `export MSYS_NO_PATHCONV=1` first.
@@ -33,7 +33,7 @@ A seed is a folder in `s/` (`mods/`, `config/`, `shaderpacks/`), copied over `s/
 ## Notes
 - Default caps `--cpus 6 --memory 4g`, `maxFps:30`: light test, two can run in parallel. Modpack or Sodium/Voxy/shaders: heavy, run alone, e.g. `CAPS="--cpus 8 --memory 6g" sh up.sh <name> render` and `-Xmx3G`. Never run two uncapped containers.
 - `command.run` runs without a player: use `@a`, not `@s`.
-- NeoForge needs its own mcpfabric build. Forge has no mcpfabric: drive it with `xdotool` (1600x900: Singleplayer 800,398; Create New World 564,851).
+- NeoForge uses the NeoForge build of mcpfabric (same project, separate release; 1.21.1+). Forge has no mcpfabric: drive it with `xdotool` (1600x900: Singleplayer 800,398; Create New World 564,851).
 - Voxy far LODs render patchy in Docker (undiagnosed): don't validate LODs here.
 - Shaders: `config/iris.properties` with `shaderPack=<file>.zip`, `enableShaders=true`.
 - Logs and screenshots may contain the account name: review before sharing.
