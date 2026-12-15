@@ -2,7 +2,7 @@
 
 Run a real Minecraft client in Docker (Xvfb + [HeadlessMC](https://github.com/headlesshq/headlessmc)), drive it over [mcpfabric](https://github.com/denfry/mcpfabric), run commands, and grab a screenshot. Opens no window on Windows. Works with any loader and version HeadlessMC can launch (fabric, neoforge, forge, ...); the automated world creation needs mcpfabric (see Coverage).
 
-Tested: Fabric and NeoForge on Minecraft 1.21.1, and a Fabric dedicated server.
+Tested: Fabric and NeoForge on Minecraft 1.21.1, and a Fabric dedicated server. Forge 1.21.1 works with the [ai-mine](https://github.com/GustaTheCreator/ai-mine) jar (world created and command run through the bridge).
 
 ## Requirements
 Docker Desktop and Git Bash. Rendering: Windows + WSL2 + NVIDIA GPU by default (D3D12 passthrough). On any other host use `GPU=none` (software rendering, slow). Run `export MSYS_NO_PATHCONV=1` first in Git Bash.
@@ -34,7 +34,7 @@ docker exec <name> python3 -I /tmp/server.py <mc-version> 2G "<log line to wait 
 Starts a flat offline server in `/srv` (mods from the seed) and the client, waits for the line in either log, saves `/tmp/server-world.png`, prints matching lines. Your test mod must connect the client itself (e.g. `ConnectScreen.connect` on the title screen).
 
 ## Coverage
-- mcpfabric covers Fabric and NeoForge on 1.21.1-1.21.11 and 26.1-26.3 (no NeoForge jar for 1.21.2). Nothing exists for Forge or for versions before 1.21.1: there the game launches but `run.py` cannot drive the UI; use `xdotool` (1600x900: Singleplayer 800,398; Create New World 564,851). See the open issues.
+- mcpfabric covers Fabric and NeoForge on 1.21.1-1.21.11 and 26.1-26.3 (no NeoForge jar for 1.21.2). For Forge 1.21.1 use the [ai-mine](https://github.com/GustaTheCreator/ai-mine) fork; nothing exists for other Forge versions or for versions before 1.21.1: there the game launches but `run.py` cannot drive the UI; use `xdotool` (1600x900: Singleplayer 800,398; Create New World 564,851). See the open issues.
 - `run.py` clicks widgets by their 1.21.1 text (`Game Mode: Survival`, `Create New World`); other versions may differ.
 
 ## Notes
