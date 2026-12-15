@@ -1,4 +1,4 @@
-"""Launch the game, create a world over mcpfabric, run commands, report resource use.
+"""Launch the game, create a world over the ai-mine bridge, run commands, report resource use.
 usage: run.py <loader> <mc-version> <xmx> [command ...]  (loader: fabric|neoforge|forge|quilt...)"""
 import json, subprocess, sys, time, urllib.request, urllib.error
 CFG = '/root/game/config/mcpfabric.config.json'

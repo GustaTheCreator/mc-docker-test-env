@@ -1,4 +1,4 @@
-"""Dedicated Fabric server + client in one container (no mcpfabric).
+"""Dedicated Fabric server + client in one container (no ai-mine bridge).
 usage: server.py <mc-version> <xmx> <wait-for-log-line> [timeout-s]
 Server in /srv (flat world, offline mode, 127.0.0.1). Client = `headlessmc launch fabric <mc>`.
 Your test mod must connect the client itself (e.g. ConnectScreen.connect on the title screen).
