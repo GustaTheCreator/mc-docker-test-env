@@ -1,8 +1,8 @@
 """Launch the game, create a world over mcpfabric, run commands, report resource use.
-usage: run.py <loader> <xmx> [command ...]"""
+usage: run.py <loader> <mc-version> <xmx> [command ...]  (loader: fabric|neoforge|forge|quilt...)"""
 import json, subprocess, sys, time, urllib.request, urllib.error
 CFG = '/root/game/config/mcpfabric.config.json'
-loader, xmx, commands = sys.argv[1], sys.argv[2], sys.argv[3:]
+loader, mc, xmx, commands = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 
 def rpc(method, params=None):
     c = json.load(open(CFG, encoding='utf-8-sig'))
@@ -42,7 +42,7 @@ def usage():
     return f'memory.peak={peak/2**30:.2f}GiB cpu_seconds={int(cpu["usage_usec"])/1e6:.0f}'
 
 log = open('/tmp/launch.log', 'w')
-subprocess.Popen(['headlessmc', 'launch', loader, '1.21.1', '-res', '1600x900', '-j', f'-Xmx{xmx}'],
+subprocess.Popen(['headlessmc', 'launch', loader, mc, '-res', '1600x900', '-j', f'-Xmx{xmx}'],
                  cwd='/root', stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
 step(wait(lambda r: r['screen'] == 'title'))
 shot('title')
