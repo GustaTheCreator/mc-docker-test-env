@@ -33,7 +33,7 @@ A seed is a folder in `s/` (`mods/`, `config/`, `shaderpacks/`), copied over `s/
 ## Notes
 - Default caps `--cpus 6 --memory 4g`, `maxFps:30`: light test, two can run in parallel. Modpack or Sodium/Voxy/shaders: heavy, run alone, e.g. `CAPS="--cpus 8 --memory 6g" sh up.sh <name> render` and `-Xmx3G`. Never run two uncapped containers.
 - `command.run` runs without a player: use `@a`, not `@s`.
-- NeoForge uses the NeoForge build of mcpfabric (same project, separate release; 1.21.1+). Forge has no mcpfabric: drive it with `xdotool` (1600x900: Singleplayer 800,398; Create New World 564,851).
+- mcpfabric (one project, separate jars per loader) covers Fabric and NeoForge on Minecraft 1.21.1-1.21.11 and 26.1-26.3 only (no NeoForge jar for 1.21.2). There is no Forge build and nothing for older versions: there `run.py` cannot drive the UI, use `xdotool` (1600x900: Singleplayer 800,398; Create New World 564,851). Minecraft 26.x needs Java 25 (untested here).
 - Voxy far LODs render patchy in Docker (undiagnosed): don't validate LODs here.
 - Shaders: `config/iris.properties` with `shaderPack=<file>.zip`, `enableShaders=true`.
 - Logs and screenshots may contain the account name: review before sharing.
